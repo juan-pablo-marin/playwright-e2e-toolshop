@@ -18,7 +18,7 @@ UI and API test automation with **Playwright + TypeScript** against
 | Catalog | UI | Search (cross-checked against the API), no-results message, sort by price ascending/descending, filter by category |
 | Cart | UI | Add products with quantity (badge and line total), remove the last product |
 | Checkout | UI | Full guest checkout: cart total, billing address, cash on delivery, invoice number |
-| Login | UI | Valid customer sign-in, rejected unknown credentials |
+| Login | UI | Valid customer sign-in (local only, see design notes), rejected unknown credentials |
 | Products | API | Pagination contract, next page, search, sort, category filter, get by id, 404, response time budget |
 | Auth | API | Token issue (JWT), `/users/me`, 401 for unknown credentials, missing token and tampered token |
 | Carts | API | Create, add, accumulate quantity, remove, the "one Thor Hammer per cart" business rule, 404 |
@@ -79,6 +79,9 @@ Point `BASE_URL` and `API_URL` at it to watch the suite catch them.
 - **No shared-state collisions**: every scenario builds its own cart, and negative login tests use an address that does not exist, so repeated runs never lock out the shared demo accounts.
 - **Polite to a public demo**: two workers and up to two retries in CI, no load testing.
 - **Fixed locale** (`en-US`) so the app does not switch language with the machine running the tests.
+- **Bot protection is respected, not bypassed**: from CI data centers the live demo shows a Cloudflare
+  human check on the account page. The UI sign-in scenario is tagged `@bot-protected` and runs locally only;
+  sign-in stays covered in CI by the API suite.
 
 ## License
 

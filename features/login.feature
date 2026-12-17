@@ -7,7 +7,10 @@ Feature: Customer login
   Background:
     Given I am on the login page
 
-  @smoke
+  # The live demo puts the account page behind a Cloudflare bot check for
+  # data-center traffic, so this scenario runs locally but not in CI.
+  # Sign-in is still covered in CI by the API suite (tests/api/auth.spec.ts).
+  @smoke @bot-protected
   Scenario: Customer signs in with valid credentials
     When I sign in as the demo customer
     Then I land on "My account"

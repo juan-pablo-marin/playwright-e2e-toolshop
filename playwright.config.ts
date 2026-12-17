@@ -14,6 +14,9 @@ export default defineConfig({
   expect: { timeout: 10_000 },
   fullyParallel: true,
   forbidOnly: isCI,
+  // Scenarios tagged @bot-protected hit a Cloudflare human check when run from
+  // CI data centers. They are not worked around; they simply run locally only.
+  grepInvert: isCI ? /@bot-protected/ : undefined,
   // The target is a shared public demo, so allow a retry for network hiccups
   // and keep concurrency low to be a polite guest.
   retries: isCI ? 2 : 1,
